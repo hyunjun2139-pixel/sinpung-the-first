@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hyunjun2139-pixel.github.io/sinpung-the-first/sitemap.xml
