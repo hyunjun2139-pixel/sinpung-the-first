@@ -411,6 +411,20 @@ $("#f").addEventListener("submit", e => {
 });
 }
 </script>
+<!-- 전화 버튼 클릭 기록 (시트 '전화클릭' 탭 + 카톡 알림) -->
+<script>
+(function(){
+  var PAGE = "신풍역더퍼스트_김현준팀장";
+  var HOOK = "https://script.google.com/macros/s/AKfycby6eGHfQLLkiZeJ18_yWuY2os7wXg37v_nlMQ72buqlkV6wxpRZdZ5ntWvMSG_svrrs/exec";
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (!a) return;
+    var q = new URLSearchParams(location.search);
+    var b = new URLSearchParams({ event: "call", project: PAGE, source: q.get("utm_source") || q.get("src") || "직접 유입", url: location.href });
+    if (navigator.sendBeacon) navigator.sendBeacon(HOOK, b); else fetch(HOOK, { method: "POST", mode: "no-cors", body: b });
+  }, true);
+})();
+</script>
 <!-- 네이버 애널리틱스 -->
 <script type="text/javascript" src="https://wcs.pstatic.net/wcslog.js"></script>
 <script type="text/javascript">
