@@ -177,19 +177,17 @@ footer .fb small{display:block;font-size:10px;letter-spacing:.5em;color:var(--go
 .more ul{margin:10px 0 0 16px;line-height:1.8}
 .cp{margin-top:18px;font-size:12px;color:#7b818b}
 /* kakao */
-.kk{background:#FEE500;color:#191600!important;display:inline-flex;align-items:center;gap:8px;font-weight:800}
-.hr .kk{padding:10px 18px;font-size:14px;border-radius:2px}
-.quick a.q0{background:#FEE500;color:#191600;width:96px;height:96px;font-size:13.5px;font-weight:800;animation:kpulse 2.4s infinite}
-.quick a.q0 svg{width:30px;height:30px}
-@keyframes kpulse{0%,100%{box-shadow:0 6px 20px rgba(0,0,0,.25),0 0 0 0 rgba(254,229,0,.6)}50%{box-shadow:0 6px 20px rgba(0,0,0,.25),0 0 0 14px rgba(254,229,0,0)}}
-.sticky .c0{background:#FEE500;color:#191600;display:flex;align-items:center;justify-content:center;gap:6px}
-.kbig{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:16px 28px;font-size:17px;border-radius:2px}
-.kbig svg{width:26px;height:26px}
-.hero .kh{margin-top:30px;padding:15px 30px;font-size:16px;border-radius:40px;opacity:0;animation:up 1s 1.8s forwards;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-@media(max-width:980px){.hr .kk{display:none}}
+.kic{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#FEE500;font-style:normal}
+.kic svg{width:18px;height:18px}
+.quick a.q0{background:var(--dark);border-top:2px solid #FEE500}
+.sticky a.c0{background:#1b2029;display:flex;align-items:center;justify-content:center;gap:8px}
+.sticky a.c0 .kic{width:24px;height:24px}.sticky a.c0 .kic svg{width:14px;height:14px}
+.kbig{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:13px 22px 13px 14px;border:1px solid rgba(220,195,154,.55);color:#fff;font-size:15px;letter-spacing:.02em;transition:.3s}
+.kbig:hover{border-color:#FEE500;background:rgba(254,229,0,.08)}
+.kbig svg{width:16px;height:16px;padding:7px;box-sizing:content-box;border-radius:50%;background:#FEE500}
 /* quick */
 .quick{position:fixed;right:24px;bottom:30px;z-index:50;display:flex;flex-direction:column;gap:8px}
-.quick a{width:96px;height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25);gap:2px}
+.quick a{width:86px;height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25);gap:2px}
 .quick a b{font-family:var(--en);font-size:12px;letter-spacing:.2em;font-weight:500;opacity:.85}
 .quick .q1{background:var(--gold)}.quick .q2{background:var(--dark)}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none}
@@ -206,7 +204,7 @@ footer .fb small{display:block;font-size:10px;letter-spacing:.5em;color:var(--go
 <header id="hd"><div class="wrap">
   <nav class="nav"><a href="#story">브랜드</a><a href="#premium">프리미엄</a><a href="#location">입지환경</a><a href="#complex">단지안내</a><a href="#units">평면안내</a></nav>
   <a href="#top" class="brand"><small>SHINPOONG</small><b>THE FIRST</b></a>
-  <div class="hr"><a href="tel:18441909" class="tel">1844-1909</a><a href="https://pf.kakao.com/_jxgxlDX/chat" target="_blank" rel="noopener" class="kk"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#191600" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.32 4.62 6.74l-.94 3.44c-.08.3.26.54.52.37l4.1-2.72c.55.07 1.12.11 1.7.11 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>카톡 상담</a><a href="#contact" class="reg">관심고객 등록</a></div>
+  <div class="hr"><a href="tel:18441909" class="tel">1844-1909</a><a href="#contact" class="reg">관심고객 등록</a></div>
 </div></header>
 
 <section class="hero" id="top">
@@ -215,7 +213,7 @@ footer .fb small{display:block;font-size:10px;letter-spacing:.5em;color:var(--go
     <div class="en1">Shinpoong · Daerim Premium</div>
     <h1>THE FIRST</h1>
     <p class="ko">신풍·대림의 중심에서<span class="mb"></span> <em>더 높고 푸른 내일</em>을 살다</p>
-    <a href="https://pf.kakao.com/_jxgxlDX/chat" target="_blank" rel="noopener" class="kk kh"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#191600" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.32 4.62 6.74l-.94 3.44c-.08.3.26.54.52.37l4.1-2.72c.55.07 1.12.11 1.7.11 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>카카오톡으로 바로 상담하기</a>
+    <div class="line"></div>
   </div>
   <div class="hstrip"><div class="wrap">
     <div><b>580</b><span>총 세대수</span></div>
@@ -327,7 +325,7 @@ footer .fb small{display:block;font-size:10px;letter-spacing:.5em;color:var(--go
     <p class="lead">남겨주시면 담당자가 자세한 조건과 혜택을<br>직접 안내해 드립니다.</p>
     <small class="t">대표번호</small>
     <a href="tel:18441909" class="bigtel">1844-1909</a>
-    <a href="https://pf.kakao.com/_jxgxlDX/chat" target="_blank" rel="noopener" class="kk kbig"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#191600" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.32 4.62 6.74l-.94 3.44c-.08.3.26.54.52.37l4.1-2.72c.55.07 1.12.11 1.7.11 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>카카오톡 1:1 상담하기</a>
+    <a href="https://pf.kakao.com/_jxgxlDX/chat" target="_blank" rel="noopener" class="kbig"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#191600" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.32 4.62 6.74l-.94 3.44c-.08.3.26.54.52.37l4.1-2.72c.55.07 1.12.11 1.7.11 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>카카오톡 1:1 상담</a>
   </div>
   <div class="form rv">
     <form id="f" novalidate>
@@ -364,8 +362,8 @@ footer .fb small{display:block;font-size:10px;letter-spacing:.5em;color:var(--go
   <p class="cp">신풍역 더 퍼스트 · 대표번호 1844-1909</p>
 </div></footer>
 
-<div class="quick"><a href="https://pf.kakao.com/_jxgxlDX/chat" target="_blank" rel="noopener" class="q0"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#191600" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.32 4.62 6.74l-.94 3.44c-.08.3.26.54.52.37l4.1-2.72c.55.07 1.12.11 1.7.11 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>카톡 상담</a><a href="#contact" class="q1"><b>REGISTER</b>관심고객 등록</a><a href="tel:18441909" class="q2"><b>CALL</b>전화 상담</a></div>
-<div class="sticky"><a href="tel:18441909" class="c1">전화</a><a href="https://pf.kakao.com/_jxgxlDX/chat" target="_blank" rel="noopener" class="c0"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#191600" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.32 4.62 6.74l-.94 3.44c-.08.3.26.54.52.37l4.1-2.72c.55.07 1.12.11 1.7.11 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>카톡 상담</a><a href="#contact" class="c2">관심고객 등록</a></div>
+<div class="quick"><a href="https://pf.kakao.com/_jxgxlDX/chat" target="_blank" rel="noopener" class="q0"><i class="kic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#191600" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.32 4.62 6.74l-.94 3.44c-.08.3.26.54.52.37l4.1-2.72c.55.07 1.12.11 1.7.11 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg></i>카톡 상담</a><a href="#contact" class="q1"><b>REGISTER</b>관심고객 등록</a><a href="tel:18441909" class="q2"><b>CALL</b>전화 상담</a></div>
+<div class="sticky"><a href="tel:18441909" class="c1">전화</a><a href="https://pf.kakao.com/_jxgxlDX/chat" target="_blank" rel="noopener" class="c0"><i class="kic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#191600" d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.32 4.62 6.74l-.94 3.44c-.08.3.26.54.52.37l4.1-2.72c.55.07 1.12.11 1.7.11 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg></i>카톡 상담</a><a href="#contact" class="c2">관심고객 등록</a></div>
 <div class="lb" id="lb" hidden><button id="lbx" aria-label="닫기">×</button><img id="lbimg" alt=""></div>
 
 <script>
