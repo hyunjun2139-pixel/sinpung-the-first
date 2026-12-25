@@ -825,5 +825,53 @@ if(!wcs_add) var wcs_add = {};
 wcs_add["wa"] = "35f636ded7a236";
 if(window.wcs) { wcs_do(); }
 </script>
+<!-- GRAND OPEN POPUP -->
+<style>
+#gop{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;background:rgba(8,9,12,.72);padding:20px}
+#gop.on{display:flex}
+#gop .card{width:100%;max-width:380px;background:#0e1116;border:1px solid var(--gold);border-radius:14px;overflow:hidden;text-align:center;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:gopIn .35s var(--ease)}
+@keyframes gopIn{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+#gop .top{background:linear-gradient(135deg,#dcc39a,#b8955f);color:#16181c;padding:22px 16px 16px}
+#gop .top b{display:block;font-family:var(--en);font-size:40px;letter-spacing:.06em;line-height:1}
+#gop .top span{display:block;margin-top:8px;font-weight:800;font-size:22px}
+#gop .dd{display:inline-block;margin-top:10px;background:#16181c;color:#dcc39a;font-weight:800;font-size:15px;padding:4px 14px;border-radius:20px}
+#gop .body{padding:22px 20px 18px}
+#gop .loc{color:#dcc39a;font-size:14px;letter-spacing:.04em}
+#gop h3{font-family:var(--serif);font-size:24px;line-height:1.4;margin:6px 0 8px}
+#gop p{color:#c9cbd1;font-size:14px;margin:0 0 18px}
+#gop .go{display:block;background:var(--gold);color:#fff;font-weight:800;font-size:17px;padding:14px;border-radius:8px}
+#gop .tel{display:block;margin-top:10px;color:#dcc39a;font-weight:700}
+#gop .row{display:flex;border-top:1px solid #2a2f38}
+#gop .row button{flex:1;background:none;border:0;color:#9a9ea7;font-size:13px;padding:12px;cursor:pointer}
+#gop .row button+button{border-left:1px solid #2a2f38}
+</style>
+<div id="gop" role="dialog" aria-modal="true" aria-label="그랜드 오픈 안내">
+ <div class="card">
+  <div class="top"><b>GRAND OPEN</b><span>2027년 1월 6일</span><em class="dd" id="gopdd"></em></div>
+  <div class="body">
+   <div class="loc">서울 영등포구 · 7호선 신풍역</div>
+   <h3>서울 영등포 신축 580세대<br>그랜드 오픈</h3>
+   <p>방문은 사전 예약제로 운영됩니다.<br>예약하시면 방문 시간을 바로 안내해 드려요.</p>
+   <a class="go" href="#contact" id="gopgo">방문 예약하기</a>
+   <a class="tel" href="tel:18441909">대표번호 1844-1909</a>
+  </div>
+  <div class="row"><button type="button" id="gopday">오늘 하루 보지 않기</button><button type="button" id="gopx">닫기</button></div>
+ </div>
+</div>
+<script>
+(function(){
+ var open=new Date('2027-01-06T00:00:00+09:00'), end=new Date('2027-01-08T00:00:00+09:00'), now=new Date();
+ if(now>=end) return;
+ var k='gop_hide_'+now.toISOString().slice(0,10); try{ if(localStorage.getItem(k)) return; }catch(e){}
+ var el=document.getElementById('gop'), dd=document.getElementById('gopdd');
+ var days=Math.ceil((open-now)/86400000); dd.textContent = days>0 ? 'D-'+days : (days===0?'오늘 오픈':'오픈 중');
+ function close(){ el.classList.remove('on'); }
+ setTimeout(function(){ el.classList.add('on'); }, 600);
+ document.getElementById('gopx').onclick=close;
+ document.getElementById('gopgo').onclick=close;
+ document.getElementById('gopday').onclick=function(){ try{localStorage.setItem(k,'1');}catch(e){} close(); };
+ el.addEventListener('click',function(e){ if(e.target===el) close(); });
+})();
+</script>
 </body>
 </html>
