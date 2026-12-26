@@ -841,6 +841,21 @@ if(window.wcs) { wcs_do(); }
 #gop p{color:#c9cbd1;font-size:14px;margin:0 0 18px}
 #gop .go{display:block;background:var(--gold);color:#fff;font-weight:800;font-size:17px;padding:14px;border-radius:8px}
 #gop .tel{display:block;margin-top:10px;color:#dcc39a;font-weight:700}
+#gop .card{max-height:calc(100vh - 40px);overflow-y:auto}
+#gop .top{padding:16px 16px 12px}#gop .top b{font-size:34px}#gop .top span{font-size:19px;margin-top:6px}#gop .dd{margin-top:8px}
+#gop .body{padding:14px 16px 14px}
+#gop .bn{margin:10px 0 12px;border:1px solid rgba(220,195,154,.45);border-radius:10px;background:linear-gradient(180deg,#151a22,#0e1116);padding:12px 10px 10px}
+#gop .bt em{display:inline-block;font-style:normal;background:#dcc39a;color:#16181c;font-weight:800;font-size:13px;padding:3px 12px;border-radius:20px}
+#gop .bt strong{display:block;font-family:var(--serif);font-size:23px;margin:7px 0 10px}
+#gop .bt u{text-decoration:none;color:#dcc39a}
+#gop .bl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:5px;text-align:left}
+#gop .bl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#gop .bl li{display:flex;align-items:center;gap:5px;background:#1a2029;border-radius:6px;padding:7px 7px;font-size:12.5px;line-height:1.2}
+#gop .bl i{font-style:normal;font-family:var(--en);color:#dcc39a;font-size:11px}
+#gop .bl b{font-weight:700;color:#fff;white-space:nowrap}
+#gop .bl small{color:#8f949d;font-size:10.5px;margin-left:auto;white-space:nowrap}
+#gop .bs{margin-top:9px;font-size:13px;color:#c9cbd1}#gop .bs b{color:#dcc39a;font-size:15px}
+#gop p.pn{margin:0 0 10px;font-size:13px}
+#gop .fn{color:#6f747d;font-size:10.5px;margin-top:10px;line-height:1.45}
 #gop .row{display:flex;border-top:1px solid #2a2f38}
 #gop .row button{flex:1;background:none;border:0;color:#9a9ea7;font-size:13px;padding:12px;cursor:pointer}
 #gop .row button+button{border-left:1px solid #2a2f38}
@@ -849,11 +864,14 @@ if(window.wcs) { wcs_do(); }
  <div class="card">
   <div class="top"><b>GRAND OPEN</b><span>2027년 1월 6일</span><em class="dd" id="gopdd"></em></div>
   <div class="body">
-   <div class="loc">서울 영등포구 · 7호선 신풍역</div>
-   <h3>서울 영등포 신축 580세대<br>그랜드 오픈</h3>
-   <p>방문은 사전 예약제로 운영됩니다.<br>예약하시면 방문 시간을 바로 안내해 드려요.</p>
-   <a class="go" href="#contact" id="gopgo">방문 예약하기</a>
-   <a class="tel" href="tel:18441909">대표번호 1844-1909</a>
+   <div class="loc">서울 영등포구 · 7호선 신풍역 · 신축 580세대</div>
+   <div class="bn"><div class="bt"><em>선착순 60세대 한정</em><strong>옵션 10종 <u>무상</u> 제공</strong></div>
+    <ul class="bl"><li><i>01</i><b>발코니 확장</b><small>확장비 전액</small></li><li><i>02</i><b>시스템에어컨</b><small>LG 2대</small></li><li><i>03</i><b>세탁기·건조기</b><small>LG</small></li><li><i>04</i><b>냉장고</b><small>LG</small></li><li><i>05</i><b>음식물처리기</b><small>귀뚜라미</small></li><li><i>06</i><b>현관 중문</b></li><li><i>07</i><b>인덕션</b><small>LG</small></li><li><i>08</i><b>식기세척기</b><small>LG</small></li><li><i>09</i><b>AI 월패드</b><small>LG</small></li><li><i>10</i><b>광파오븐</b><small>LG</small></li></ul>
+    <div class="bs">시중 유상옵션 기준 <b>약 3,000만~5,000만원 상당</b></div>
+   </div>
+   <p class="pn">방문은 사전 예약제로 운영됩니다.</p>
+   <a class="go" href="#contact" id="gopgo">방문 예약하고 혜택 받기</a>
+   <a class="tel" href="tel:18441909">대표번호 1844-1909</a><div class="fn">※ 60세대 계약 완료 시 종료 · 금액은 추정치로 평형별 상이 · 제품은 동급으로 변경될 수 있음</div>
   </div>
   <div class="row"><button type="button" id="gopday">오늘 하루 보지 않기</button><button type="button" id="gopx">닫기</button></div>
  </div>
