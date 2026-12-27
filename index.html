@@ -308,6 +308,32 @@ footer .fl a{padding:10px 0;border-bottom:1px solid transparent;transition:borde
 .sticky a{flex:1;display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 0 env(safe-area-inset-bottom);font-weight:700;color:#fff}
 .sticky .c1{background:var(--dark)}.sticky .c2{background:var(--gold)}
 @media(max-width:760px){.quick{display:none}.sticky{display:flex}}
+/* model house gallery */
+.mh{background:#fff}
+.mhtabs{margin:44px auto 40px}
+.mhwrap{position:relative}
+.mhtrack{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/3);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.mhtrack::-webkit-scrollbar{display:none}
+.mhtrack[hidden]{display:none}
+.mhtrack figure{scroll-snap-align:start;margin:0}
+.mhtrack img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+.mhtrack figure:hover img{transform:scale(1.03)}
+.mhtrack figure{overflow:hidden}
+.mhtrack figcaption{display:flex;gap:12px;align-items:baseline;padding:14px 2px 0;font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink)}
+.mhtrack figcaption small{font-family:var(--en);font-size:15px;letter-spacing:.12em;color:var(--goldink);font-weight:500}
+.mhtrack .zoom::after{top:14px;bottom:auto}
+.mhnav{display:flex;justify-content:space-between;align-items:center;margin-top:26px}
+.mhnav .cnt{font-family:var(--en);font-size:17px;letter-spacing:.1em;color:var(--sub)}
+.mhnav .cnt b{color:var(--ink);font-weight:600}
+.mhnav div{display:flex;gap:8px}
+.mhnav button{width:52px;height:52px;border:1px solid var(--line);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .3s,background .3s}
+.mhnav button:hover{border-color:var(--gold)}
+.mhnav button:disabled{opacity:.35;cursor:default;border-color:var(--line)}
+.mhnav svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.5}
+.mhnote{margin-top:30px;font-size:13px;color:#8a8e96;text-align:center}
+.mhcta{text-align:center;margin-top:34px}
+@media(max-width:900px){.mhtrack{grid-auto-columns:calc((100% - 16px)/1.6);gap:16px}}
+@media(max-width:560px){.mhtrack{grid-auto-columns:86%;gap:12px}.mhtrack figcaption{font-size:16px}}
 /* lightbox gallery */
 .lb{position:fixed;inset:0;z-index:90;background:rgba(6,8,12,.95);display:flex;align-items:center;justify-content:center;padding:64px 70px}
 .lb[hidden]{display:none}.lb img{max-height:82vh;max-width:100%;object-fit:contain;background:#fff;touch-action:pan-y;user-select:none}
@@ -326,12 +352,12 @@ footer .fl a{padding:10px 0;border-bottom:1px solid transparent;transition:borde
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
 <header id="hd"><div class="wrap">
-  <nav class="nav" aria-label="주요 메뉴"><a href="#story">브랜드</a><a href="#premium">프리미엄</a><a href="#location">입지환경</a><a href="#complex">단지안내</a><a href="#units">평면안내</a></nav>
+  <nav class="nav" aria-label="주요 메뉴"><a href="#story">브랜드</a><a href="#premium">프리미엄</a><a href="#location">입지환경</a><a href="#complex">단지안내</a><a href="#units">평면안내</a><a href="#modelhouse">모델하우스</a></nav>
   <a href="#top" class="brand" aria-label="신풍역 더 퍼스트 맨 위로"><small>SHINPOONG</small><b>THE FIRST</b></a>
   <div class="hr"><a href="tel:18441909" class="tel">1844-1909</a><a href="#contact" class="reg">관심고객 등록</a><button class="mbtn" id="mbtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><i></i></button></div>
 </div></header>
 <nav class="mnav" id="mnav" aria-label="모바일 메뉴">
-  <a href="#story">브랜드<small>BRAND</small></a><a href="#premium">프리미엄<small>PREMIUM</small></a><a href="#location">입지환경<small>LOCATION</small></a><a href="#complex">단지안내<small>COMPLEX</small></a><a href="#units">평면안내<small>UNIT</small></a>  <a href="tel:18441909" class="mtel">1844-1909</a>
+  <a href="#story">브랜드<small>BRAND</small></a><a href="#premium">프리미엄<small>PREMIUM</small></a><a href="#location">입지환경<small>LOCATION</small></a><a href="#complex">단지안내<small>COMPLEX</small></a><a href="#units">평면안내<small>UNIT</small></a><a href="#modelhouse">모델하우스<small>MODEL HOUSE</small></a>  <a href="tel:18441909" class="mtel">1844-1909</a>
 </nav>
 
 <main id="main">
@@ -474,6 +500,37 @@ footer .fl a{padding:10px 0;border-bottom:1px solid transparent;transition:borde
     <h3>단지 배치도</h3>
     <figure class="zoom" data-full="assets/siteplan.jpg"><img src="assets/siteplan-s.webp" alt="단지 배치도와 동·호수 배치" loading="lazy" width="1000" height="516"></figure>
   </div>
+</div></section>
+
+<section class="mh" id="modelhouse"><div class="wrap">
+  <div class="center rv"><div class="eyebrow">Model House</div><h2 class="h2" style="margin-top:18px">모델하우스 둘러보기</h2><p class="lead" style="margin-top:16px;color:var(--sub)">실제 유니트에서 촬영한 59㎡ · 84㎡ 내부</p></div>
+  <div class="tabs mhtabs" id="mhtabs" role="tablist" aria-label="모델하우스 평형 선택"><button role="tab" data-m="59" aria-selected="true">59<span>㎡</span></button><button role="tab" data-m="84" aria-selected="false" tabindex="-1">84<span>㎡</span></button></div>
+  <div class="mhwrap rv">
+    <div class="mhtrack" id="mh59" role="tabpanel" aria-label="59㎡ 모델하우스 사진">
+      <figure class="zoom" data-g="mh59" data-full="assets/mh59-1.webp"><img src="assets/mh59-1-s.webp" alt="59㎡ 거실" loading="lazy" width="720" height="540"><figcaption><small>01</small>거실</figcaption></figure>
+      <figure class="zoom" data-g="mh59" data-full="assets/mh59-2.webp"><img src="assets/mh59-2-s.webp" alt="59㎡ 주방 · 다이닝" loading="lazy" width="720" height="540"><figcaption><small>02</small>주방 · 다이닝</figcaption></figure>
+      <figure class="zoom" data-g="mh59" data-full="assets/mh59-3.webp"><img src="assets/mh59-3-s.webp" alt="59㎡ 주방 · 세탁실" loading="lazy" width="720" height="540"><figcaption><small>03</small>주방 · 세탁실</figcaption></figure>
+      <figure class="zoom" data-g="mh59" data-full="assets/mh59-4.webp"><img src="assets/mh59-4-s.webp" alt="59㎡ 안방" loading="lazy" width="720" height="540"><figcaption><small>04</small>안방</figcaption></figure>
+      <figure class="zoom" data-g="mh59" data-full="assets/mh59-5.webp"><img src="assets/mh59-5-s.webp" alt="59㎡ 안방 드레스룸" loading="lazy" width="720" height="540"><figcaption><small>05</small>안방 드레스룸</figcaption></figure>
+      <figure class="zoom" data-g="mh59" data-full="assets/mh59-6.webp"><img src="assets/mh59-6-s.webp" alt="59㎡ 파우더룸" loading="lazy" width="720" height="540"><figcaption><small>06</small>파우더룸</figcaption></figure>
+      <figure class="zoom" data-g="mh59" data-full="assets/mh59-7.webp"><img src="assets/mh59-7-s.webp" alt="59㎡ 욕실" loading="lazy" width="720" height="540"><figcaption><small>07</small>욕실</figcaption></figure>
+      <figure class="zoom" data-g="mh59" data-full="assets/mh59-8.webp"><img src="assets/mh59-8-s.webp" alt="59㎡ 침실 2" loading="lazy" width="720" height="540"><figcaption><small>08</small>침실 2</figcaption></figure>
+      <figure class="zoom" data-g="mh59" data-full="assets/mh59-9.webp"><img src="assets/mh59-9-s.webp" alt="59㎡ 침실 3 (서재 연출)" loading="lazy" width="720" height="540"><figcaption><small>09</small>침실 3 (서재 연출)</figcaption></figure>
+    </div>
+    <div class="mhtrack" id="mh84" role="tabpanel" aria-label="84㎡ 모델하우스 사진" hidden>
+      <figure class="zoom" data-g="mh84" data-full="assets/mh84-1.webp"><img src="assets/mh84-1-s.webp" alt="84㎡ 주방 · 다이닝" loading="lazy" width="720" height="540"><figcaption><small>01</small>주방 · 다이닝</figcaption></figure>
+      <figure class="zoom" data-g="mh84" data-full="assets/mh84-2.webp"><img src="assets/mh84-2-s.webp" alt="84㎡ 안방" loading="lazy" width="720" height="540"><figcaption><small>02</small>안방</figcaption></figure>
+      <figure class="zoom" data-g="mh84" data-full="assets/mh84-3.webp"><img src="assets/mh84-3-s.webp" alt="84㎡ 드레스룸 · 파우더" loading="lazy" width="720" height="540"><figcaption><small>03</small>드레스룸 · 파우더</figcaption></figure>
+      <figure class="zoom" data-g="mh84" data-full="assets/mh84-4.webp"><img src="assets/mh84-4-s.webp" alt="84㎡ 안방 욕실 · 드레스룸" loading="lazy" width="720" height="540"><figcaption><small>04</small>안방 욕실 · 드레스룸</figcaption></figure>
+      <figure class="zoom" data-g="mh84" data-full="assets/mh84-5.webp"><img src="assets/mh84-5-s.webp" alt="84㎡ 팬트리" loading="lazy" width="720" height="540"><figcaption><small>05</small>팬트리</figcaption></figure>
+      <figure class="zoom" data-g="mh84" data-full="assets/mh84-6.webp"><img src="assets/mh84-6-s.webp" alt="84㎡ 침실 2 (서재 연출)" loading="lazy" width="720" height="540"><figcaption><small>06</small>침실 2 (서재 연출)</figcaption></figure>
+      <figure class="zoom" data-g="mh84" data-full="assets/mh84-7.webp"><img src="assets/mh84-7-s.webp" alt="84㎡ 침실 3" loading="lazy" width="720" height="540"><figcaption><small>07</small>침실 3</figcaption></figure>
+      <figure class="zoom" data-g="mh84" data-full="assets/mh84-8.webp"><img src="assets/mh84-8-s.webp" alt="84㎡ 욕실" loading="lazy" width="720" height="540"><figcaption><small>08</small>욕실</figcaption></figure>
+    </div>
+    <div class="mhnav"><span class="cnt" id="mhcnt"></span><div><button type="button" id="mhp" aria-label="이전 사진"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="mhn" aria-label="다음 사진"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  </div>
+  <p class="mhnote">※ 모델하우스 촬영 사진으로, 가구·소품 등 연출용 품목은 실제와 다를 수 있습니다.</p>
+  <div class="mhcta"><a href="#contact" class="btn dark">모델하우스 방문 예약</a></div>
 </div></section>
 
 <section class="contact dark" id="contact"><div class="wrap cgrid">
@@ -672,6 +729,7 @@ function show(t){
   $("#ufeat").innerHTML = u.f.map(x => "<li>" + x + "</li>").join("");
   $("#uarea").textContent = u.a; $("#usup").textContent = u.s; $("#ucnt").textContent = u.c;
   $$("#cmpb td").forEach(td => td.classList.toggle("hl", td.dataset.t === t));
+  if (window.showM && (t === "59" || t === "84")) showM(t);
 }
 tabs.forEach(b => b.addEventListener("click", () => show(b.dataset.t)));
 $("#tabs").addEventListener("keydown", e => { if (!/Arrow(Left|Right)/.test(e.key)) return; const i = tabs.findIndex(b => b.dataset.t === cur); const n = tabs[(i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length]; show(n.dataset.t); n.focus(); });
@@ -682,12 +740,27 @@ $("#cmpb").addEventListener("click", e => { const b = e.target.closest("[data-sh
 $("#ucta").addEventListener("click", () => { const r = document.querySelector('input[name=type][value="' + cur + '㎡"]'); if (r) r.checked = true; });
 show("59");
 
+/* ---- 모델하우스 ---- */
+let mcur = "59";
+const mtabs = $$("#mhtabs button");
+const mtrack = () => $("#mh" + mcur);
+function mstep() { const tr = mtrack(); const f = tr.querySelector("figure"); return f ? f.getBoundingClientRect().width + parseFloat(getComputedStyle(tr).columnGap || 0) : tr.clientWidth; }
+function mupd() { const tr = mtrack(), n = tr.children.length, st = mstep(); const vis = Math.max(1, Math.round(tr.clientWidth / st)); const i = Math.min(n - 1, Math.round(tr.scrollLeft / st)); $("#mhcnt").innerHTML = "<b>" + String(Math.min(n, i + vis)).padStart(2, "0") + "</b> / " + String(n).padStart(2, "0"); $("#mhp").disabled = tr.scrollLeft < 4; $("#mhn").disabled = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4; }
+window.showM = function (t) { mcur = t; mtabs.forEach(b => { const on = b.dataset.m === t; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; }); ["59","84"].forEach(k => { $("#mh" + k).hidden = k !== t; }); mtrack().scrollLeft = 0; mupd(); };
+mtabs.forEach(b => b.addEventListener("click", () => showM(b.dataset.m)));
+$("#mhtabs").addEventListener("keydown", e => { if (!/Arrow(Left|Right)/.test(e.key)) return; const n = mcur === "59" ? "84" : "59"; showM(n); mtabs.find(b => b.dataset.m === n).focus(); });
+$("#mhp").addEventListener("click", () => mtrack().scrollBy({ left: -mstep(), behavior: "smooth" }));
+$("#mhn").addEventListener("click", () => mtrack().scrollBy({ left: mstep(), behavior: "smooth" }));
+["59","84"].forEach(k => $("#mh" + k).addEventListener("scroll", () => requestAnimationFrame(mupd), { passive: true }));
+window.addEventListener("resize", mupd);
+mupd();
+
 /* ---- 이미지 갤러리 ---- */
 const lb = $("#lb"), lbimg = $("#lbimg");
 let gal = [], gi = 0, lastFocus = null;
 const zooms = () => $$(".zoom");
 function item(z) { const img = z.querySelector("img"); return { src: z.dataset.full || img.src, alt: img.alt }; }
-function openLb(z) { gal = zooms().map(item); gi = Math.max(0, zooms().indexOf(z)); lastFocus = document.activeElement; paint(); lb.hidden = false; document.body.style.overflow = "hidden"; $("#lbx").focus(); }
+function openLb(z) { const g = z.dataset.g || ""; const zs = zooms().filter(x => (x.dataset.g || "") === g && x.offsetParent !== null); gal = zs.map(item); gi = Math.max(0, zs.indexOf(z)); lastFocus = document.activeElement; paint(); lb.hidden = false; document.body.style.overflow = "hidden"; $("#lbx").focus(); }
 function paint() { const g = gal[gi]; lbimg.src = g.src; lbimg.alt = g.alt; $("#lbc").innerHTML = "<b>" + g.alt + "</b>" + (gi + 1) + " / " + gal.length; }
 function step(d) { gi = (gi + d + gal.length) % gal.length; paint(); }
 function closeLb() { lb.hidden = true; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
